@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { track } from "@vercel/analytics";
 
 const tabs = [
   {
@@ -38,6 +39,7 @@ export function BottomNav() {
             <Link
               key={tab.href}
               href={tab.href}
+              onClick={() => track("Tab Switch", { tab: tab.label })}
               className={`flex-1 flex flex-col items-center justify-center py-3 min-h-[64px] transition-colors ${
                 isActive
                   ? "text-blue-700 bg-blue-50 border-t-3 border-blue-700"

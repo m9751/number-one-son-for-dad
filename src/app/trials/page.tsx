@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { track } from "@vercel/analytics";
 
 function useChecklist(key: string, count: number) {
   const [checked, setChecked] = useState<boolean[]>(() => {
@@ -213,6 +214,7 @@ export default function TrialsPage() {
                     <a
                       key={center.phone}
                       href={`tel:${center.phone.replace(/-/g, "")}`}
+                      onClick={() => track("Phone Tap", { center: center.name, phone: center.phone })}
                       className="flex items-center justify-between p-3 rounded-lg bg-gray-50 border border-gray-200 min-h-[56px] active:bg-blue-50"
                       data-cta
                       data-cta-text={`Call ${center.name}`}
@@ -231,6 +233,7 @@ export default function TrialsPage() {
                 <p className="text-base mb-2">Call PanCAN for <strong>free trial matching</strong>:</p>
                 <a
                   href="tel:8772726226"
+                  onClick={() => track("Phone Tap", { center: "PanCAN", phone: "877-272-6226" })}
                   className="inline-flex items-center gap-3 p-4 rounded-lg bg-green-100 border-2 border-green-300 min-h-[56px] active:bg-green-200"
                   data-cta
                   data-cta-text="Call PanCAN"
@@ -257,7 +260,7 @@ export default function TrialsPage() {
             {doctorQuestions.map((q, i) => (
               <button
                 key={i}
-                onClick={() => checklist.toggle(i)}
+                onClick={() => { checklist.toggle(i); track("Checklist Toggle", { question: i + 1, checked: !checklist.checked[i] }); }}
                 className={`w-full text-left flex items-start gap-3 p-3 rounded-lg border-2 min-h-[56px] transition-colors ${
                   checklist.checked[i]
                     ? "bg-green-50 border-green-300"
@@ -358,7 +361,7 @@ export default function TrialsPage() {
                   <tr key={row.trial} className="border-b border-gray-200 even:bg-gray-50">
                     <td className="p-3 font-semibold">{row.trial}</td>
                     <td className="p-3">
-                      <a href={row.url} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">{row.number}</a>
+                      <a href={row.url} target="_blank" rel="noopener noreferrer" onClick={() => track("Trial Link", { trial: row.trial, number: row.number })} className="text-blue-700 underline">{row.number}</a>
                     </td>
                     <td className="p-3 text-gray-700">{row.purpose}</td>
                   </tr>
