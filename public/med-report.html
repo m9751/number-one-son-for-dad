@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medication Safety Report — Frank J. Busacca</title>
+<meta name="description" content="Medication safety review and physician visit preparation for Frank J. Busacca, 84M with ATTR-CM.">
+<style>
+  /* ── Design Tokens ── */
+  :root {
+    --color-bg: #ffffff;
+    --color-surface: #f8fafc;
+    --color-text: #1a1a2e;
+    --color-text-secondary: #475569;
+    --color-muted: #64748b;
+    --color-accent: #2563eb;
+    --color-accent-light: #eff6ff;
+    --color-red: #dc2626;
+    --color-red-bg: #fef2f2;
+    --color-amber: #d97706;
+    --color-amber-bg: #fffbeb;
+    --color-green: #16a34a;
+    --color-green-bg: #f0fdf4;
+    --color-border: #e2e8f0;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.8125rem;
+    --font-size-base: 0.9375rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.375rem;
+    --font-size-2xl: 1.5rem;
+  }
+
+  /* ── Reset ── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ── Base ── */
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background: var(--color-surface);
+    line-height: 1.65;
+    font-size: var(--font-size-base);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: var(--space-md);
+  }
+
+  /* ── Header ── */
+  .report-header {
+    background: var(--color-accent);
+    color: #fff;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-lg);
+  }
+  .report-header h1 {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .report-header .subtitle {
+    font-size: var(--font-size-sm);
+    opacity: 0.9;
+    margin-top: var(--space-xs);
+  }
+  .patient-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid rgba(255,255,255,0.25);
+    font-size: var(--font-size-sm);
+  }
+  .patient-meta strong { font-weight: 600; }
+
+  /* ── Section Cards ── */
+  section {
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+  }
+  section h2 {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-border);
+  }
+  section h3 {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    margin: var(--space-md) 0 var(--space-sm);
+  }
+  section p {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-sm);
+  }
+  section ul, section ol {
+    padding-left: 20px;
+    margin-bottom: var(--space-md);
+  }
+  section li {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xs);
+  }
+
+  /* ── Executive Summary ── */
+  .exec-summary {
+    background: var(--color-accent-light);
+    border-left: 4px solid var(--color-accent);
+  }
+  .exec-summary h2 { border-bottom-color: var(--color-accent); }
+
+  /* ── Callouts ── */
+  .callout {
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    margin: var(--space-md) 0;
+    font-size: var(--font-size-sm);
+  }
+  .callout strong { display: block; margin-bottom: var(--space-xs); }
+  .callout-blue { background: var(--color-accent-light); border-left: 3px solid var(--color-accent); }
+  .callout-red { background: var(--color-red-bg); border-left: 3px solid var(--color-red); }
+  .callout-amber { background: var(--color-amber-bg); border-left: 3px solid var(--color-amber); }
+
+  /* ── Questions List ── */
+  .questions-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: question;
+  }
+  .questions-list li {
+    counter-increment: question;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-sm);
+    background: var(--color-surface);
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+  }
+  .questions-list li::before {
+    content: counter(question);
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── Action Items ── */
+  .action-grid { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+  .action-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
+  }
+  .action-item.urgent { background: var(--color-red-bg); border-left: 3px solid var(--color-red); }
+  .action-item.important { background: var(--color-amber-bg); border-left: 3px solid var(--color-amber); }
+  .action-item.routine { background: var(--color-green-bg); border-left: 3px solid var(--color-green); }
+  .action-num {
+    font-weight: 700;
+    font-size: var(--font-size-xs);
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .urgent .action-num { background: var(--color-red); }
+  .important .action-num { background: var(--color-amber); }
+  .routine .action-num { background: var(--color-green); }
+  .action-text { flex: 1; }
+  .action-text strong { display: block; margin-bottom: 2px; color: var(--color-text); }
+  .action-text span { color: var(--color-text-secondary); }
+
+  /* ── Tables ── */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: var(--space-sm) 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+  }
+  th {
+    background: var(--color-surface);
+    font-weight: 600;
+    text-align: left;
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-border);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+  td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-red { background: var(--color-red-bg); color: var(--color-red); }
+  .badge-amber { background: var(--color-amber-bg); color: var(--color-amber); }
+  .badge-green { background: var(--color-green-bg); color: var(--color-green); }
+
+  /* ── Interaction Rows ── */
+  .interaction-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-size-sm);
+    flex-wrap: wrap;
+  }
+  .interaction-row .drug { font-weight: 600; white-space: nowrap; }
+  .interaction-row .arrow { color: var(--color-red); font-weight: 700; flex-shrink: 0; }
+  .interaction-desc {
+    margin: 0 0 var(--space-md) 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-muted);
+  }
+
+  /* ── Cascade Visual ── */
+  .cascade-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin: var(--space-md) 0;
+    text-align: center;
+  }
+  .cascade-root {
+    display: inline-block;
+    background: var(--color-red);
+    color: #fff;
+    font-weight: 700;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
+    margin-bottom: var(--space-sm);
+  }
+  .cascade-arrow {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--font-size-xl);
+    line-height: 1;
+    margin: var(--space-xs) 0;
+  }
+  .cascade-branches {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+    text-align: left;
+  }
+  .cascade-branch {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    border-left: 3px solid var(--color-amber);
+    background: var(--color-amber-bg);
+  }
+  .cascade-branch strong { display: block; font-size: var(--font-size-sm); color: var(--color-text); }
+  .cascade-branch span { color: var(--color-text-secondary); font-size: var(--font-size-xs); }
+
+  /* ── Timing Grid ── */
+  .timing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+    margin: var(--space-md) 0;
+  }
+  .timing-slot {
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+  .time-label {
+    font-weight: 700;
+    font-size: var(--font-size-xs);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: var(--space-sm);
+  }
+  .med-name {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    padding: 2px 0;
+  }
+
+  /* ── Checklist ── */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: "☐";
+    flex-shrink: 0;
+    font-size: var(--font-size-md);
+  }
+
+  /* ── ER Box ── */
+  .er-box {
+    background: var(--color-red);
+    color: #fff;
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    border: none;
+    box-shadow: none;
+  }
+  .er-box h2 { color: #fff; border-bottom-color: rgba(255,255,255,0.25); }
+  .er-box li { color: rgba(255,255,255,0.95); }
+
+  /* ── Footnotes ── */
+  .footnotes { font-size: var(--font-size-sm); color: var(--color-muted); }
+  .footnotes table { font-size: var(--font-size-xs); }
+  .footnotes td { padding: var(--space-xs) var(--space-sm); }
+  .ref {
+    font-size: 0.65rem;
+    vertical-align: super;
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  /* ── Footer ── */
+  footer {
+    font-size: var(--font-size-xs);
+    color: var(--color-muted);
+    text-align: center;
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-xl);
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  /* ── Page Layout (sidebar + content) ── */
+  .page-layout {
+    display: block;
+  }
+
+  /* ── TOC Sidebar ── */
+  .toc-sidebar {
+    display: none;
+  }
+  .toc-toggle {
+    position: fixed;
+    bottom: var(--space-md);
+    right: var(--space-md);
+    z-index: 1000;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #fff;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .toc-toggle:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .toc-sidebar.open {
+    display: block;
+    position: fixed;
+    bottom: 72px;
+    right: var(--space-md);
+    left: var(--space-md);
+    z-index: 999;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+    padding: var(--space-md);
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .toc-sidebar h2 {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-muted);
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .toc-sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .toc-sidebar nav li { margin-bottom: 2px; }
+  .toc-sidebar nav a {
+    display: block;
+    padding: 6px var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .toc-sidebar nav a:hover {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+  .toc-sidebar nav a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+  .toc-sidebar nav a.active {
+    background: var(--color-accent-light);
+    color: var(--color-accent);
+    border-left-color: var(--color-accent);
+    font-weight: 600;
+  }
+  .toc-print-btn {
+    display: block;
+    width: 100%;
+    margin-top: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .toc-print-btn:hover { opacity: 0.9; }
+  .toc-print-btn:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* ── Responsive ── */
+  @media (min-width: 900px) {
+    .page-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: var(--space-lg);
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+    }
+    .toc-toggle { display: none; }
+    .toc-sidebar {
+      display: block;
+      position: sticky;
+      top: var(--space-lg);
+      align-self: start;
+      max-height: calc(100vh - var(--space-xl));
+      overflow-y: auto;
+      padding-right: var(--space-sm);
+    }
+    .container {
+      max-width: none;
+      padding: 0;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 899px) {
+    .container { padding: var(--space-lg); }
+    .report-header { padding: var(--space-xl); }
+    .report-header h1 { font-size: var(--font-size-2xl); }
+    .timing-grid { grid-template-columns: repeat(4, 1fr); }
+    .cascade-branches { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 900px) {
+    .report-header { padding: var(--space-xl); }
+    .report-header h1 { font-size: var(--font-size-2xl); }
+    .timing-grid { grid-template-columns: repeat(4, 1fr); }
+    .cascade-branches { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (max-width: 639px) {
+    section { padding: var(--space-md); }
+    .patient-meta { flex-direction: column; gap: var(--space-xs); }
+    .action-item { flex-direction: row; }
+    .interaction-row { font-size: var(--font-size-xs); }
+    table { font-size: var(--font-size-xs); }
+    th, td { padding: var(--space-xs) var(--space-sm); }
+  }
+
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .page-layout { display: block; }
+    .toc-sidebar, .toc-toggle { display: none !important; }
+    section { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    .er-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .report-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+<div class="page-layout">
+
+<!-- ── TOC SIDEBAR ── -->
+<aside class="toc-sidebar" id="toc-sidebar" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <nav>
+    <ul>
+      <li><a href="#summary">What You Need to Know</a></li>
+      <li><a href="#questions">10 Questions for the Doctor</a></li>
+      <li><a href="#actions">Action Items</a></li>
+      <li><a href="#interactions">Drug Interactions</a></li>
+      <li><a href="#cascade">The Lasix Chain Reaction</a></li>
+      <li><a href="#schedule">Daily Schedule</a></li>
+      <li><a href="#medications">Medication List</a></li>
+      <li><a href="#deprescribing">Medicines to Remove?</a></li>
+      <li><a href="#heart-condition">Heart Condition</a></li>
+      <li><a href="#genetic-tests">Genetic Tests</a></li>
+      <li><a href="#safety">Safety at Home</a></li>
+      <li><a href="#emergency">Emergency Signs</a></li>
+      <li><a href="#ruled-out">Ruled Out</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+  <button class="toc-print-btn" id="print-btn" type="button">Save as PDF</button>
+</aside>
+<button class="toc-toggle" id="toc-toggle" type="button" aria-label="Toggle table of contents" aria-expanded="false">&#9776;</button>
+
+<div class="container">
+
+  <!-- ── HEADER ── -->
+  <header class="report-header">
+    <h1>Medication Safety Report</h1>
+    <p class="subtitle">Prepared for Frank J. Busacca's care team</p>
+    <div class="patient-meta">
+      <span><strong>Patient:</strong> Frank J. Busacca</span>
+      <span><strong>Age:</strong> 84</span>
+      <span><strong>MRN:</strong> 448845248</span>
+      <span><strong>Date:</strong> April 5, 2026</span>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- ── EXECUTIVE SUMMARY ── -->
+  <section class="exec-summary" aria-label="Executive summary" id="summary">
+    <h2>What You Need to Know</h2>
+    <p>Frank takes 12 daily medications. A review of each medicine and how they work together found <strong>multiple issues the doctor should address</strong>. None are emergencies right now, but several need attention at his next visit.</p>
+
+    <h3>The Big Picture</h3>
+    <p>Frank has a heart condition called <strong>cardiac amyloidosis</strong> (confirmed by his Vyndamax prescription). This is the main reason he feels short of breath and lightheaded when standing up. On top of that, two of his medicines are pulling his blood pressure in opposite directions, three are interfering with each other, and the iron supplement may not be treating the right kind of anemia.</p>
+
+    <div class="callout callout-blue">
+      <strong>The single most important thing to discuss with the doctor:</strong>
+      His water pill (Lasix) is lowering his blood pressure while his blood-pressure-raising pill (midodrine) tries to bring it back up. His BP is still only 100/70 and he's dizzy on standing. This tug-of-war needs to be rebalanced.
+    </div>
+  </section>
+
+  <!-- ── 10 QUESTIONS FOR THE DOCTOR ── -->
+  <section aria-label="Questions for the doctor" id="questions">
+    <h2>10 Questions for the Doctor</h2>
+    <p>Bring this list to the appointment. Each question comes from a specific finding in this report.</p>
+
+    <ol class="questions-list">
+      <li>Can the Lasix dose be lowered? His BP is 100/70 and he's dizzy standing up.</li>
+      <li>Is he still taking sildenafil (Viagra)? It drops blood pressure and is dangerous with midodrine and a baseline this low.</li>
+      <li>Should the Crestor dose come down? Vyndamax raises Crestor levels in the bloodstream.</li>
+      <li>Does he qualify for half-dose Eliquis? He's over 80 &mdash; check his weight and creatinine.</li>
+      <li>Why isn't the iron fixing his anemia? Is he bleeding, or is it the wrong type of anemia?</li>
+      <li>Should his thyroid be checked with TSH (not just T4)? Vyndamax makes T4 look falsely low.</li>
+      <li>Has he been tested for the gout-medicine skin reaction gene (HLA-B*58:01)?</li>
+      <li>Should we check his thiamine level? Lasix drains it, and low thiamine worsens heart failure.</li>
+      <li>Is 1,000 IU of vitamin D enough? Guidelines suggest 1,500&ndash;2,000 for his age. Should we add calcium?</li>
+      <li>Can any pills be eliminated? If Lasix goes down, does he still need allopurinol? Is the multivitamin + B complex redundant?</li>
+    </ol>
+  </section>
+
+  <!-- ── ACTION ITEMS ── -->
+  <section aria-label="Action items" id="actions">
+    <h2>Action Items for the Doctor Visit</h2>
+    <p>Ranked by importance. Red = urgent. Amber = important. Green = routine.</p>
+
+    <div class="action-grid">
+      <div class="action-item urgent">
+        <div class="action-num">1</div>
+        <div class="action-text">
+          <strong>Rebalance the water pill vs. blood pressure pill</strong>
+          <span>Lasix (40 mg/day) is removing fluid and dropping blood pressure. Midodrine (15 mg/day) is trying to raise it back up. They're fighting each other. Ask if Lasix can be lowered or midodrine increased.</span>
+        </div>
+      </div>
+
+      <div class="action-item urgent">
+        <div class="action-num">2</div>
+        <div class="action-text">
+          <strong>Separate the iron pill from the thyroid pill by 4 hours</strong>
+          <span>Both are taken in the morning right now. Iron blocks the body from absorbing the thyroid medicine. Take Synthroid first thing on waking, iron with lunch or later. <em>This can be fixed today.</em></span>
+        </div>
+      </div>
+
+      <div class="action-item urgent">
+        <div class="action-num">3</div>
+        <div class="action-text">
+          <strong>Confirm whether sildenafil (Viagra) is still being taken</strong>
+          <span>It was on the medication list but excluded. Sildenafil drops blood pressure &mdash; dangerous at 100/70 with orthostatic symptoms. If he's still taking it even occasionally, the doctor must know. Also confirm he is not on any nitrate medicines from another provider &mdash; sildenafil + nitrates = life-threatening BP crash.</span>
+        </div>
+      </div>
+
+      <div class="action-item urgent">
+        <div class="action-num">4</div>
+        <div class="action-text">
+          <strong>Ask about reducing the Crestor dose</strong>
+          <span>Vyndamax increases the amount of Crestor in the bloodstream. Too much Crestor raises the risk of muscle pain or muscle damage. The doctor may want to lower the dose from 10 mg.<sup class="ref">[1]</sup></span>
+        </div>
+      </div>
+
+      <div class="action-item important">
+        <div class="action-num">5</div>
+        <div class="action-text">
+          <strong>Check if Eliquis dose should be reduced</strong>
+          <span>The standard dose is 5 mg twice daily. A lower dose (2.5 mg) applies when 2 of 3 criteria are met: age 80+, weight under 132 lbs, creatinine above 1.5. Frank already meets one (age). If his weight or kidney function have changed, he qualifies for half dose &mdash; reducing bleeding risk.<sup class="ref">[22]</sup></span>
+        </div>
+      </div>
+
+      <div class="action-item important">
+        <div class="action-num">6</div>
+        <div class="action-text">
+          <strong>Find out why the iron isn't fixing the anemia</strong>
+          <span>He's on iron every other day (correct dosing), but his blood count is still marginal. Either he's bleeding somewhere (likely GI, given the blood thinner) or it's the wrong type of anemia &mdash; chronic disease anemia from the heart condition, which iron can't fix. Iron studies will answer this.<sup class="ref">[22]</sup></span>
+        </div>
+      </div>
+
+      <div class="action-item important">
+        <div class="action-num">7</div>
+        <div class="action-text">
+          <strong>Request two genetic blood tests</strong>
+          <span>HLA-B*58:01 checks if Frank is at risk for a serious skin reaction from the gout medicine (allopurinol). SLCO1B1 checks if he's more likely to get muscle problems from Crestor. Both are simple blood draws.<sup class="ref">[5][16]</sup></span>
+        </div>
+      </div>
+
+      <div class="action-item important">
+        <div class="action-num">8</div>
+        <div class="action-text">
+          <strong>Check thiamine (vitamin B1) and vitamin D levels</strong>
+          <span>Lasix drains thiamine &mdash; low thiamine makes heart failure worse. His vitamin D dose (1,000 IU) is below guidelines for elderly fall-risk patients (1,500&ndash;2,000 IU recommended). No calcium supplement is listed. Ask about both.<sup class="ref">[8]</sup></span>
+        </div>
+      </div>
+
+      <div class="action-item important">
+        <div class="action-num">9</div>
+        <div class="action-text">
+          <strong>Run the full blood panel</strong>
+          <span>CBC with indices, iron/ferritin, B12, folate, kidney function (creatinine + eGFR), TSH (not just T4 &mdash; Vyndamax makes T4 look falsely low), BNP (heart failure marker), thiamine, vitamin D, uric acid. Plus a stool test for hidden bleeding.</span>
+        </div>
+      </div>
+
+      <div class="action-item routine">
+        <div class="action-num">10</div>
+        <div class="action-text">
+          <strong>EKG + heart monitor + echocardiogram</strong>
+          <span>His heart condition commonly causes irregular heartbeats (40&ndash;70% of patients). EKG at the visit, wearable patch for 2&ndash;4 weeks, and echocardiogram if not done in the last 6 months.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MEDICINE INTERACTIONS ── -->
+  <section aria-label="Drug interactions" id="interactions">
+    <h2>How His Medicines Affect Each Other</h2>
+    <p>Five interactions found between Frank's current medicines.</p>
+
+    <div class="interaction-row">
+      <span class="drug">Lasix</span>
+      <span class="arrow">vs.</span>
+      <span class="drug">Midodrine</span>
+      <span class="badge badge-red">Opposing</span>
+    </div>
+    <p class="interaction-desc">Lasix lowers blood pressure by removing fluid. Midodrine raises it. They're working against each other. His BP is still low (100/70) with dizziness.</p>
+
+    <div class="interaction-row">
+      <span class="drug">Vyndamax</span>
+      <span class="arrow">&rarr;</span>
+      <span class="drug">Crestor</span>
+      <span class="badge badge-red">Amplifies</span>
+    </div>
+    <p class="interaction-desc">Vyndamax blocks a protein (BCRP) that helps clear Crestor from the body. Crestor builds up higher than intended, increasing muscle damage risk.<sup class="ref">[1]</sup></p>
+
+    <div class="interaction-row">
+      <span class="drug">Vyndamax</span>
+      <span class="arrow">&rarr;</span>
+      <span class="drug">Synthroid</span>
+      <span class="badge badge-amber">Lab Artifact</span>
+    </div>
+    <p class="interaction-desc">Vyndamax bumps thyroid hormone off its carrier protein, making T4 blood tests look falsely low. TSH is the reliable number &mdash; not T4.<sup class="ref">[2]</sup></p>
+
+    <div class="interaction-row">
+      <span class="drug">Iron</span>
+      <span class="arrow">&rarr;</span>
+      <span class="drug">Synthroid</span>
+      <span class="badge badge-red">Blocks Absorption</span>
+    </div>
+    <p class="interaction-desc">Iron grabs onto thyroid medicine in the stomach. The body can't absorb it properly. Must be separated by at least 4 hours.<sup class="ref">[3]</sup></p>
+
+    <div class="interaction-row">
+      <span class="drug">Allopurinol</span>
+      <span class="arrow">+</span>
+      <span class="drug">Lasix</span>
+      <span class="badge badge-amber">Both Stress Kidneys</span>
+    </div>
+    <p class="interaction-desc">Both medicines can irritate the kidneys. At 84 with a heart condition, kidney function should be checked more often than normal.<sup class="ref">[4]</sup></p>
+  </section>
+
+  <!-- ── FUROSEMIDE CASCADE ── -->
+  <section aria-label="Furosemide cascade" id="cascade">
+    <h2>The Lasix Chain Reaction</h2>
+    <p>One medicine &mdash; the water pill &mdash; is the root cause of several other prescriptions. If the Lasix dose can be lowered, the need for some of these may shrink.</p>
+
+    <div class="cascade-box">
+      <div class="cascade-root">Lasix (Furosemide) 40 mg/day</div>
+      <div class="cascade-arrow">&darr;</div>
+      <div class="cascade-branches">
+        <div class="cascade-branch">
+          <strong>Drops blood pressure</strong>
+          <span>&rarr; Needs midodrine to raise it back up</span>
+        </div>
+        <div class="cascade-branch">
+          <strong>Raises uric acid</strong>
+          <span>&rarr; Triggers gout &rarr; needs allopurinol</span>
+        </div>
+        <div class="cascade-branch">
+          <strong>Drains thiamine (B1)</strong>
+          <span>&rarr; Low thiamine worsens heart failure</span>
+        </div>
+        <div class="cascade-branch">
+          <strong>Depletes minerals</strong>
+          <span>&rarr; Iron, zinc, magnesium all drop</span>
+        </div>
+      </div>
+    </div>
+    <p>Lasix is essential for managing fluid with his heart condition. But the dose may be higher than necessary &mdash; and every milligram removed could reduce the cascade above.</p>
+  </section>
+
+  <!-- ── SUGGESTED DAILY SCHEDULE ── -->
+  <section aria-label="Daily medication schedule" id="schedule">
+    <h2>Suggested Daily Schedule</h2>
+    <p>This separates medicines that interfere with each other. <strong>Ask the doctor to confirm before changing anything.</strong></p>
+
+    <div class="timing-grid">
+      <div class="timing-slot">
+        <div class="time-label">On Waking (Empty Stomach)</div>
+        <div class="med-name"><strong>Synthroid</strong></div>
+        <div class="med-name" style="font-size:0.7rem; color:var(--color-muted);">Wait 30&ndash;60 min before eating</div>
+      </div>
+      <div class="timing-slot">
+        <div class="time-label">Morning (With Breakfast)</div>
+        <div class="med-name">Allopurinol</div>
+        <div class="med-name">Eliquis (dose 1)</div>
+        <div class="med-name">Lasix (2 tabs)</div>
+        <div class="med-name">Finasteride</div>
+        <div class="med-name">Midodrine (dose 1)</div>
+        <div class="med-name">Multivitamin</div>
+        <div class="med-name">Vitamin B Complex</div>
+        <div class="med-name">Vitamin D3</div>
+        <div class="med-name">Vyndamax</div>
+      </div>
+      <div class="timing-slot">
+        <div class="time-label">Lunch / Midday</div>
+        <div class="med-name"><strong>Iron</strong> (every other day)</div>
+        <div class="med-name">Midodrine (dose 2)</div>
+        <div class="med-name" style="font-size:0.7rem; color:var(--color-muted);">Iron is now 4+ hrs after Synthroid</div>
+      </div>
+      <div class="timing-slot">
+        <div class="time-label">Evening (No Later Than 6 PM for Midodrine)</div>
+        <div class="med-name">Midodrine (dose 3)</div>
+        <div class="med-name">Crestor (8 pm)</div>
+        <div class="med-name">Eliquis (dose 2, bedtime)</div>
+      </div>
+    </div>
+
+    <div class="callout callout-amber">
+      <strong>Two timing changes from current routine:</strong>
+      1. Move iron from morning to lunchtime (so it doesn't block Synthroid).<br>
+      2. Last midodrine dose by 6 PM &mdash; not within 4 hours of lying down. Midodrine causes high blood pressure when lying flat, so a late dose means his lying-down BP could spike while his standing BP stays low.
+    </div>
+  </section>
+
+  <!-- ── COMPLETE MEDICATION TABLE ── -->
+  <section aria-label="Medication list" id="medications">
+    <h2>Complete Medication List</h2>
+    <p>All 12 active medications as printed from Epic on 3/31/2026.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Medicine</th>
+          <th>Brand</th>
+          <th>Dose</th>
+          <th>When</th>
+          <th>What It Does</th>
+          <th>Watch For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Allopurinol</td>
+          <td>Zyloprim</td>
+          <td>300 mg</td>
+          <td>1 tab, morning</td>
+          <td>Prevents gout</td>
+          <td>Skin rash (get genetic test)<sup class="ref">[5]</sup></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Apixaban</td>
+          <td>Eliquis</td>
+          <td>5 mg</td>
+          <td>1 AM + 1 PM</td>
+          <td>Blood thinner</td>
+          <td>Bleeding, dark stools<sup class="ref">[6]</sup></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Ferrous Sulfate</td>
+          <td>Iron</td>
+          <td>325 mg</td>
+          <td>Every other day</td>
+          <td>Treats anemia</td>
+          <td>Blocks Synthroid<sup class="ref">[3]</sup></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Finasteride</td>
+          <td>Proscar</td>
+          <td>5 mg</td>
+          <td>1 tab daily</td>
+          <td>Shrinks prostate</td>
+          <td>No major concerns</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Furosemide</td>
+          <td>Lasix</td>
+          <td>20 mg &times; 2</td>
+          <td>2 tabs, morning</td>
+          <td>Removes fluid</td>
+          <td>Low BP, drains vitamins<sup class="ref">[8]</sup></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Levothyroxine</td>
+          <td>Synthroid</td>
+          <td>25 mcg</td>
+          <td>Before breakfast</td>
+          <td>Thyroid hormone</td>
+          <td>Empty stomach only<sup class="ref">[9]</sup></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Midodrine</td>
+          <td>ProAmatine</td>
+          <td>5 mg</td>
+          <td>3 times daily</td>
+          <td>Raises standing BP</td>
+          <td>No late doses<sup class="ref">[10]</sup></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Multivitamin</td>
+          <td>&mdash;</td>
+          <td>1 tab</td>
+          <td>Morning</td>
+          <td>General nutrition</td>
+          <td>&mdash;</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Rosuvastatin</td>
+          <td>Crestor</td>
+          <td>10 mg</td>
+          <td>8 PM</td>
+          <td>Lowers cholesterol</td>
+          <td>Muscle pain (Vyndamax boost)<sup class="ref">[1]</sup></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Vitamin B Complex</td>
+          <td>&mdash;</td>
+          <td>1 tab</td>
+          <td>Morning</td>
+          <td>B-vitamin support</td>
+          <td>&mdash;</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>Vitamin D3</td>
+          <td>Cholecalciferol</td>
+          <td>1,000 IU</td>
+          <td>Morning</td>
+          <td>Bone &amp; immune</td>
+          <td>May be underdosed</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>Tafamidis</td>
+          <td>Vyndamax</td>
+          <td>61 mg</td>
+          <td>1 cap daily</td>
+          <td>Slows heart disease</td>
+          <td>Boosts Crestor, skews T4 labs<sup class="ref">[1][2]</sup></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size: var(--font-size-xs); color: var(--color-muted);"><em>Excluded per patient/family: acetaminophen, heparin flush, sildenafil, saline flush.</em></p>
+  </section>
+
+  <!-- ── DEPRESCRIBING CANDIDATES ── -->
+  <section aria-label="Deprescribing candidates" id="deprescribing">
+    <h2>Medicines to Ask About Removing</h2>
+    <p>At 12 pills a day, every one that can be safely eliminated reduces the risk of side effects, interactions, and mistakes. These four are worth discussing with the doctor.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Medicine</th><th>Question for the Doctor</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Crestor</strong> (rosuvastatin)</td>
+          <td>At 84 with a serious heart condition, is cholesterol medicine still providing meaningful benefit? The advantage of statins shrinks with age and limited life expectancy &mdash; and Vyndamax is already boosting its level dangerously.</td>
+        </tr>
+        <tr>
+          <td><strong>Allopurinol</strong></td>
+          <td>If the Lasix dose is lowered, his gout risk drops with it. He may no longer need this pill at all.</td>
+        </tr>
+        <tr>
+          <td><strong>Multivitamin</strong></td>
+          <td>Limited evidence of benefit in adults who eat regular meals. Adds one more pill to an already complex schedule.</td>
+        </tr>
+        <tr>
+          <td><strong>Vitamin B Complex</strong></td>
+          <td>Unless there's a documented B12 or folate deficiency, this may be redundant with the multivitamin. Check B12/folate levels first.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ── HEART CONDITION EXPLAINER ── -->
+  <section aria-label="Heart condition explanation" id="heart-condition">
+    <h2>Understanding the Heart Condition</h2>
+    <p>Frank has been diagnosed with <strong>ATTR-CM</strong> (a type of cardiac amyloidosis). Here's what that means:</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Question</th><th>Answer</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>What is it?</strong></td>
+          <td>A protein in the blood misfolds and builds up in the heart muscle, making it stiff and thick.<sup class="ref">[11]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>What does Vyndamax do?</strong></td>
+          <td>Stabilizes the protein so it doesn't misfold. Slows the disease but doesn't reverse it.<sup class="ref">[12]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Why short of breath?</strong></td>
+          <td>The stiff heart can't fill properly, so it pumps less blood during activity.</td>
+        </tr>
+        <tr>
+          <td><strong>Why dizzy on standing?</strong></td>
+          <td>The same protein deposits damage the nerves that tighten blood vessels when you stand. Blood pools in the legs instead of reaching the brain.<sup class="ref">[13]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Why must he stay on a blood thinner?</strong></td>
+          <td>This condition causes blood clots inside the heart even when the heartbeat is normal. Eliquis prevents that. It should never be stopped without the doctor's approval.<sup class="ref">[14]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>Early warning sign?</strong></td>
+          <td>Carpal tunnel syndrome in both hands often shows up years before heart symptoms.<sup class="ref">[15]</sup></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ── GENETIC TESTS ── -->
+  <section aria-label="Genetic tests" id="genetic-tests">
+    <h2>Recommended Genetic Tests</h2>
+    <p>Two simple blood tests that check whether Frank is at higher risk for side effects from medicines he's already taking.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Test</th><th>What It Checks</th><th>Which Medicine</th><th>Why It Matters</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>HLA-B*58:01</strong></td>
+          <td>Gene linked to severe skin reactions</td>
+          <td>Allopurinol</td>
+          <td>Carriers have high risk of Stevens-Johnson Syndrome &mdash; rare but life-threatening<sup class="ref">[5]</sup></td>
+        </tr>
+        <tr>
+          <td><strong>SLCO1B1 / ABCG2</strong></td>
+          <td>Genes that affect how the body processes statins</td>
+          <td>Crestor</td>
+          <td>Some people clear statins slowly &rarr; muscle damage. Vyndamax already raises Crestor levels, compounding the risk.<sup class="ref">[16]</sup></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ── PRACTICAL SAFETY ── -->
+  <section aria-label="Practical safety" id="safety">
+    <h2>Practical Safety at Home</h2>
+    <p>An 84-year-old with dizziness on standing, a prostate medicine that causes nighttime bathroom trips, and a water pill that increases urination is at high fall risk &mdash; especially at night. These are the safety questions to address.</p>
+
+    <ul class="checklist">
+      <li><strong>Driving</strong> &mdash; Is he still driving? Dizziness and near-fainting episodes are a safety risk behind the wheel. This needs to be discussed with the doctor.</li>
+      <li><strong>Bathroom safety</strong> &mdash; Grab bars next to the toilet and in the shower? Shower chair? Non-slip mats? These prevent the fall that starts a hospitalization.</li>
+      <li><strong>Night trips</strong> &mdash; Finasteride (prostate) + Lasix (water pill) = getting up multiple times at night. Nighttime bathroom trips with orthostatic dizziness in a dark hallway = high fall risk. Night lights on the path from bed to bathroom.</li>
+      <li><strong>Who manages 12 medicines?</strong> &mdash; Is there a pill organizer? A caregiver? Compliance is a real concern with this many pills, complex timing, and possible dizziness or cognitive changes.</li>
+    </ul>
+  </section>
+
+  <!-- ── ER WARNING ── -->
+  <section class="er-box" aria-label="Emergency warning signs" id="emergency">
+    <h2>Go to the Emergency Room If Any of These Happen</h2>
+    <ul style="padding-left: 20px; margin-top: var(--space-md);">
+      <li>Actually fainting (not just feeling faint)</li>
+      <li>Chest pain or pressure</li>
+      <li>Can't breathe while lying flat or at rest</li>
+      <li>Black or bloody stools</li>
+      <li>Blood pressure drops below 90 (top number)</li>
+      <li>Heart rate below 40 or above 120 at rest</li>
+      <li>A fall that causes injury</li>
+    </ul>
+  </section>
+
+  <!-- ── RULED OUT ── -->
+  <section aria-label="Conditions ruled out" id="ruled-out">
+    <h2>What's Been Ruled Out</h2>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Condition</th><th>Why It's Not the Cause</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Blood clot in the lung</td><td>Oxygen is 100%, no leg swelling</td></tr>
+        <tr><td>Serious lung disease</td><td>Oxygen is 100%, COPD is mild</td></tr>
+        <tr><td>Severe heart valve narrowing</td><td>Already checked &mdash; present but not severe</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ── SOURCES ── -->
+  <section class="footnotes" aria-label="Sources and references" id="sources">
+    <h2>Sources</h2>
+    <p>All clinical information is grounded in these evidence-based sources.</p>
+
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Ref</th><th>Source</th><th>Topic</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>[1]</td><td>Vyndaqel/Vyndamax FDA Prescribing Information</td><td>Vyndamax &rarr; rosuvastatin (BCRP inhibition)</td></tr>
+        <tr><td>[2]</td><td>Vyndamax FDA Label</td><td>T4 displacement from TTR</td></tr>
+        <tr><td>[3]</td><td>Food-Drug Interactions, Johns Hopkins Medicine</td><td>Iron &rarr; levothyroxine absorption</td></tr>
+        <tr><td>[4]</td><td>Drug-Induced Nephrotoxicity, StatPearls (NIH)</td><td>Allopurinol + furosemide kidney risk</td></tr>
+        <tr><td>[5]</td><td>HLA-B allele guidelines, ClinPGx / CPIC</td><td>Allopurinol SJS genetic risk</td></tr>
+        <tr><td>[6]</td><td>Adverse Drug Reactions, Merck Manual</td><td>Anticoagulant bleeding risk</td></tr>
+        <tr><td>[7]</td><td>Epic medication printout, 3/31/2026</td><td>Patient medication list</td></tr>
+        <tr><td>[8]</td><td>Drug-Nutrient Interactions, South Denver Cardiology</td><td>Furosemide: thiamine, Zn, Mg depletion</td></tr>
+        <tr><td>[9]</td><td>Narrow Therapeutic Index Drugs, FDA FY2015</td><td>Levothyroxine NTI classification</td></tr>
+        <tr><td>[10]</td><td>Freeman et al., Autonomic Neuroscience 2011</td><td>Midodrine &amp; supine hypertension</td></tr>
+        <tr><td>[11]</td><td>Transthyretin Amyloid Cardiomyopathy, StatPearls</td><td>ATTR-CM overview</td></tr>
+        <tr><td>[12]</td><td>How Does Vyndamax Work?, Pfizer / FDA</td><td>Tafamidis mechanism</td></tr>
+        <tr><td>[13]</td><td>Gonzalez-Lopez et al., JACC 2017</td><td>Autonomic dysfunction in ATTR</td></tr>
+        <tr><td>[14]</td><td>Maurer et al., JACC 2019</td><td>Intracardiac thrombus risk in ATTR-CM</td></tr>
+        <tr><td>[15]</td><td>ATTR-CM StatPearls + ACC Expert Consensus</td><td>Bilateral carpal tunnel as early sign</td></tr>
+        <tr><td>[16]</td><td>CPIC Guidelines &amp; Frontiers PGx study</td><td>SLCO1B1, ABCG2, CYP2C9 &amp; statins</td></tr>
+        <tr><td>[17]</td><td>AHA/ACC/HFSA 2022, Circulation 2022;145:e895</td><td>Heart failure guideline</td></tr>
+        <tr><td>[18]</td><td>ACC/AHA 2020, Circulation 2021;143:e72</td><td>Valvular heart disease</td></tr>
+        <tr><td>[19]</td><td>AGS 2023, J Am Geriatr Soc 2023;71:2052</td><td>Beers Criteria (geriatric med safety)</td></tr>
+        <tr><td>[20]</td><td>Polypharmacy StatPearls; Anticholinergic Burden, Frontiers</td><td>Polypharmacy &amp; ACB risk</td></tr>
+        <tr><td>[21]</td><td>Castano et al., JACC 2020</td><td>ATTR in elderly AS patients</td></tr>
+        <tr><td>[22]</td><td>ACG 2020, Am J Gastroenterology</td><td>Iron deficiency anemia on anticoagulation</td></tr>
+        <tr><td>[23]</td><td>Endocrine Society, JCEM 2011</td><td>Vitamin D guidelines for elderly</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p><strong>This report is for informational purposes only.</strong> It is not a diagnosis or treatment plan.<br>
+    All medication changes must be approved by Frank's physician.<br><br>
+    Prepared April 5, 2026 &mdash; AI-assisted clinical reasoning grounded in peer-reviewed sources.</p>
+  </footer>
+
+</div>
+</div>
+
+
+<script>
+(function() {
+  // TOC toggle (mobile)
+  var toggle = document.getElementById('toc-toggle');
+  var sidebar = document.getElementById('toc-sidebar');
+  toggle.addEventListener('click', function() {
+    var isOpen = sidebar.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+    toggle.textContent = isOpen ? '\u2715' : '\u2630';
+  });
+
+  // Close TOC on link click (mobile)
+  sidebar.querySelectorAll('nav a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      if (window.innerWidth < 900) {
+        sidebar.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = '\u2630';
+      }
+    });
+  });
+
+  // Scroll spy — highlight active TOC link
+  var sections = document.querySelectorAll('section[id], header.report-header');
+  var tocLinks = sidebar.querySelectorAll('nav a');
+  var linkMap = {};
+  tocLinks.forEach(function(a) {
+    linkMap[a.getAttribute('href').slice(1)] = a;
+  });
+
+  function updateActive() {
+    var scrollY = window.scrollY + 100;
+    var current = '';
+    sections.forEach(function(sec) {
+      if (sec.id && sec.offsetTop <= scrollY) {
+        current = sec.id;
+      }
+    });
+    tocLinks.forEach(function(a) { a.classList.remove('active'); });
+    if (current && linkMap[current]) {
+      linkMap[current].classList.add('active');
+    }
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
+
+  // Print button
+  document.getElementById('print-btn').addEventListener('click', function() {
+    window.print();
+  });
+})();
+</script>
+</body>
+</html>

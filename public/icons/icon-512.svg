@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="82" fill="#1e40af"/>
+  <text x="256" y="215.04" text-anchor="middle" font-family="Arial, sans-serif" font-size="169" fill="white">F</text>
+  <text x="256" y="368.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="64" fill="white" opacity="0.9">Health</text>
+</svg>
