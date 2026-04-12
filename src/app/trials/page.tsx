@@ -65,19 +65,15 @@ export default function TrialsPage() {
               <CardTitle className="text-lg text-blue-800">WATCH: CNBC Report on New Pancreatic Cancer Drugs</CardTitle>
             </CardHeader>
             <CardContent>
-              <a
-                href="https://player.cnbc.com/p/gZWlPC/cnbc_global?playertype=synd&byGuid=7000409352"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-lg font-semibold text-blue-700 underline underline-offset-4 min-h-[48px]"
-                data-cta
-                data-cta-text="Watch CNBC Video"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8">
-                  <path fillRule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm14.024-.983a1.125 1.125 0 0 1 0 1.966l-5.603 3.113A1.125 1.125 0 0 1 9 15.113V8.887c0-.857.921-1.4 1.671-.983l5.603 3.113Z" clipRule="evenodd" />
-                </svg>
-                Tap to Watch Video
-              </a>
+              <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+                <iframe
+                  src="https://player.cnbc.com/p/gZWlPC/cnbc_global?playertype=synd&byGuid=7000409352"
+                  className="absolute top-0 left-0 w-full h-full rounded-lg"
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                  title="CNBC Report on New Pancreatic Cancer Drugs"
+                />
+              </div>
             </CardContent>
           </Card>
         </section>
