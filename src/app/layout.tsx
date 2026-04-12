@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { BottomNav } from "@/components/bottom-nav";
 
@@ -50,6 +52,10 @@ export default function RootLayout({
 
         {/* Fixed bottom navigation */}
         <BottomNav />
+
+        {/* Vercel Analytics + Speed Insights */}
+        <Analytics />
+        <SpeedInsights />
 
         {/* Visceral engagement beacon */}
         <Script src="/beacon.js" strategy="afterInteractive" />
